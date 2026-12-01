@@ -636,11 +636,6 @@ const clockTime = (localTime: string) => localTime.slice(11, 16);
     stroke-linecap: round;
   }
 
-  /* The end of the list can scroll above the note. */
-  .page:has(.device-note:not([hidden])) .sets {
-    padding-bottom: 4.5rem;
-  }
-
   /* Each day is a list in a row. A horizontal swipe snaps to the next or the previous day. */
   main {
     display: flex;
@@ -664,6 +659,8 @@ const clockTime = (localTime: string) => localTime.slice(11, 16);
     overflow-y: auto;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    /* The end of the list can scroll above the note. */
+    padding-bottom: 4.5rem;
   }
 
   ol {
