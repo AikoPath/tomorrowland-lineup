@@ -87,3 +87,14 @@ export function initialDate(days: { date: string; end: string }[], now: string, 
   if (festivalStarted && currentDay) return currentDay.date;
   return (days.find((day) => favouriteDates.has(day.date)) ?? days[0]).date;
 }
+
+export const DEVICE_NOTE_DISMISSED_STORAGE_KEY = 'timeline-device-note-dismissed';
+
+/** The note about favourites on this device only shows until the user closes it or swipes it away. */
+export function isDeviceNoteDismissed(storage: Pick<Storage, 'getItem'>): boolean {
+  return storage.getItem(DEVICE_NOTE_DISMISSED_STORAGE_KEY) !== null;
+}
+
+export function dismissDeviceNote(storage: Pick<Storage, 'setItem'>): void {
+  storage.setItem(DEVICE_NOTE_DISMISSED_STORAGE_KEY, 'true');
+}

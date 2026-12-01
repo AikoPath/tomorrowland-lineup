@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Lineup } from '../data/schema.ts';
-import { initialDate, overlapMinutes, setCountLabel, timelineDays } from './timeline.ts';
+import {
+  dismissDeviceNote,
+  initialDate,
+  isDeviceNoteDismissed,
+  overlapMinutes,
+  setCountLabel,
+  timelineDays,
+} from './timeline.ts';
 
 const lineup: Lineup = {
   stages: [
@@ -110,4 +117,15 @@ test('opens at the first day with a favourite before and after the festival', ()
 
 test('opens at the first day when there are no favourites', () => {
   assert.equal(initialDate(days, '2026-11-18T10:00', new Set()), '2026-12-11');
+});
+
+test('the device note stays closed after the user closes it', () => {
+  const items = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => items.get(key) ?? null,
+    setItem: (key: string, value: string) => void items.set(key, value),
+  };
+  assert.equal(isDeviceNoteDismissed(storage), false);
+  dismissDeviceNote(storage);
+  assert.equal(isDeviceNoteDismissed(storage), true);
 });
